@@ -632,7 +632,7 @@ class WalletServicesConfig {
 }
 
 /// Flutter package version — used as analytics `sdk_version` when unset.
-const String packageVersion = '8.0.2';
+const String packageVersion = '8.1.0';
 
 /// Native default session lifetime (30 days) when project config does not override.
 const int defaultSessionTime = 30 * 86400;
@@ -646,13 +646,13 @@ class UnKnownException implements Exception {
 }
 
 /// Auth service URL major (prod/staging). Keep in sync with native Android/iOS SDKs.
-const String authServiceVersion = 'v11';
+const String authServiceVersion = 'v12';
 
-/// Wallet Services URL major — Auth v11 uses citadel sessionId + accessToken (v6).
-const String walletServicesVersion = 'v6';
+/// Wallet Services URL major — Auth v12 uses citadel sessionId + accessToken (v7).
+const String walletServicesVersion = 'v7';
 
 /// Auth dashboard URL major.
-const String authDashboardVersion = 'v11';
+const String authDashboardVersion = 'v12';
 
 String getSdkUrl(BuildEnv? buildEnv) {
   switch (buildEnv) {

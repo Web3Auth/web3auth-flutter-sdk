@@ -37,7 +37,7 @@ Add `web3auth_flutter` as a dependency to your `pubspec.yaml` file.
 
 ```yml
 dependencies:
-  web3auth_flutter: ^8.0.2
+  web3auth_flutter: ^8.1.0
 ```
 
 or
@@ -46,16 +46,16 @@ or
 flutter pub add web3auth_flutter
 ```
 
-### Native SDK requirements (Auth v11)
+### Native SDK requirements (Auth v12 / Wallet v7)
 
 | Platform | Native dependency |
 | --- | --- |
-| Android | `com.github.Web3Auth:web3auth-android-sdk:11.0.3+` (JitPack) ([release](https://github.com/Web3Auth/web3auth-android-sdk/releases/tag/11.0.3)) |
-| iOS | `Web3Auth` **13.0.2+** via **Swift Package Manager** ([release](https://github.com/Web3Auth/web3auth-swift-sdk/releases/tag/13.0.2); transitive `torus-utils-swift` **12.0.0**) |
+| Android | `com.github.Web3Auth:web3auth-android-sdk:11.1.0+` (JitPack) ([release](https://github.com/Web3Auth/web3auth-android-sdk/releases/tag/11.1.0)) |
+| iOS | `Web3Auth` **13.1.0+** via **Swift Package Manager** ([release](https://github.com/Web3Auth/web3auth-swift-sdk/releases/tag/13.1.0)) |
 
 ### Custom JWT / SFA MFA
 
-Flutter only forwards `connectTo` / `enableMFA` / `manageMFA` to native. With Android **11.0.2+** and iOS **13.0.1+** (floors in **8.0.1**; current package uses **11.0.3** / **13.0.2**):
+Flutter only forwards `connectTo` / `enableMFA` / `manageMFA` to native. With Android **11.0.2+** and iOS **13.0.1+** (floors in **8.0.1**; current package uses **11.1.0** / **13.1.0**):
 
 - JWT `connectTo(LoginParams(idToken: …))` is **Auth-first** by default (omit `mfaLevel`) — Auth `/start` before Torus, so MFA and `enableMFA` work without “token is used”.
 - Set `mfaLevel: MFALevel.NONE` only for **known non-MFA** silent local SFA. If that path hits an MFA-upgraded user, natives error; retry Auth-first with a **fresh** JWT.
@@ -68,15 +68,17 @@ builds.
 ## 🔁 Migration: v7 → v8 (Auth v10 → v11)
 
 Flutter remains a **thin MethodChannel wrapper** — citadel session tokens, `/start` audit fields,
-MFA refresh, and Wallet Services v6 rehydration live in the **native** SDKs. Wallet v6 uses
+MFA refresh, and Wallet Services rehydration live in the **native** SDKs. Wallet Services uses
 citadel `sessionId` + `accessToken` in the WebView hash (not a session-service key mirror).
 
-| Area | v7 | v8 |
+As of Flutter **8.1.0**, default hosts are Auth/Dashboard **`/v12`** and Wallet **`/v7`** (natives **11.1.0** / **13.1.0**). The table below is the historical v7 → v8 (Auth v10 → v11) migration; current defaults supersede the `/v11` / `/v6` columns.
+
+| Area | v7 | v8 (historical Auth v11 / Wallet v6) |
 | --- | --- | --- |
-| Auth / dashboard URLs | `/v10` | `/v11` |
-| Wallet Services URL | `/v5` | `/v6` |
-| Android native | `10.0.1` | `11.0.0` (JWT/SFA MFA: **11.0.2+** in Flutter **8.0.1**; torus one-key: **11.0.3+** in **8.0.2**) |
-| iOS native | `12.0.1` (CocoaPods) | `13.0.0` via SPM (citadel); JWT/SFA MFA in **13.0.1+**; torus-utils-swift **12.0.0** in **13.0.2+** / Flutter **8.0.2** |
+| Auth / dashboard URLs | `/v10` | `/v11` (current **8.1.0+**: `/v12`) |
+| Wallet Services URL | `/v5` | `/v6` (current **8.1.0+**: `/v7`) |
+| Android native | `10.0.1` | `11.0.0` (JWT/SFA MFA: **11.0.2+**; torus one-key: **11.0.3+**; Auth v12: **11.1.0+** in **8.1.0**) |
+| iOS native | `12.0.1` (CocoaPods) | `13.0.0` via SPM (JWT/SFA MFA **13.0.1+**; torus-utils **12.0.0** in **13.0.2+**; Auth v12: **13.1.0+** in **8.1.0**) |
 | `MFALevel.DEFAULT` | present | **removed** |
 | Login audit | — | `loginSource` defaults to `web3auth-flutter`; optional `recordId` |
 | Session APIs | — | `getAccessToken`, `getIdentityToken`, `refreshSession`, `getUserInfoAsync` |

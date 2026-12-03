@@ -1,3 +1,13 @@
+## 8.1.0
+
+* Align with native **Auth/Dashboard `/v12`** and **Wallet Services `/v7`** (thin wrapper + Dart URL helpers).
+  - Android floor: `web3auth-android-sdk` **11.1.0+** ([release](https://github.com/Web3Auth/web3auth-android-sdk/releases/tag/11.1.0) /
+    [PR #126](https://github.com/Web3Auth/web3auth-android-sdk/pull/126)).
+  - iOS floor: Swift **13.1.0+** ([release](https://github.com/Web3Auth/web3auth-swift-sdk/releases/tag/13.1.0) /
+    [PR #101](https://github.com/Web3Auth/web3auth-swift-sdk/pull/101)).
+  - Dart `authServiceVersion` / `authDashboardVersion` → **`v12`**; `walletServicesVersion` → **`v7`**
+    (TESTING hosts remain unversioned).
+
 ## 8.0.2
 
 * Pick up native **torus-utils one-key-flow** floors (thin wrapper only — no Dart API change).
