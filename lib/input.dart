@@ -217,8 +217,6 @@ class ExtraLoginOptions {
 
   final String? id_token;
 
-  final EmailFlowType? flow_type;
-
   /// [login_hint] is used to send the user's email address during [AuthConnection.email_passwordless].
   final String? login_hint;
 
@@ -255,7 +253,6 @@ class ExtraLoginOptions {
     this.userIdField,
     this.isUserIdCaseSensitive,
     this.access_token,
-    this.flow_type = EmailFlowType.code,
     this.display,
     this.prompt,
     this.max_age,
@@ -281,7 +278,6 @@ class ExtraLoginOptions {
         "userIdField": userIdField,
         "isUserIdCaseSensitive": isUserIdCaseSensitive,
         "access_token": access_token,
-        "flow_type": flow_type?.name,
         "display": display?.name,
         "prompt": prompt?.name,
         "max_age": max_age,

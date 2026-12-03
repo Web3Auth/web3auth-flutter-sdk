@@ -7,6 +7,9 @@
     [PR #101](https://github.com/Web3Auth/web3auth-swift-sdk/pull/101)).
   - Dart `authServiceVersion` / `authDashboardVersion` → **`v12`**; `walletServicesVersion` → **`v7`**
     (TESTING hosts remain unversioned).
+  - Email passwordless: remove `ExtraLoginOptions.flow_type` / `EmailFlowType` (Auth **v12.1+** —
+    [Auth #423](https://github.com/Web3Auth/Auth/pull/423)). Magic-link (`flow_type: link`) is
+    **no longer supported**; Auth-service selects the code/OTP flow. Do not pass `flow_type`.
 
 ## 8.0.2
 

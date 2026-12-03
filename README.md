@@ -84,6 +84,7 @@ As of Flutter **8.1.0**, default hosts are Auth/Dashboard **`/v12`** and Wallet 
 | Session APIs | — | `getAccessToken`, `getIdentityToken`, `refreshSession`, `getUserInfoAsync` |
 | Whitelabel | — | `tncLink`, `privacyPolicy` |
 | Options | — | `citadelServerUrl`, nullable `sessionTime`, `wsEmbedDappClientId` |
+| Email passwordless `flow_type` | `link` / `code` | **Removed in 8.1.0** (Auth v12.1+). Link/magic-link unsupported; service uses code/OTP |
 
 `TESTING` / `DEVELOPMENT` build envs still use **unversioned** develop hosts.
 
