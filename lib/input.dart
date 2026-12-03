@@ -632,7 +632,7 @@ class WalletServicesConfig {
 }
 
 /// Flutter package version — used as analytics `sdk_version` when unset.
-const String packageVersion = '8.0.1';
+const String packageVersion = '8.0.2';
 
 /// Native default session lifetime (30 days) when project config does not override.
 const int defaultSessionTime = 30 * 86400;
