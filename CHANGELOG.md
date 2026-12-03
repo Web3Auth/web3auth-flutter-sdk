@@ -1,3 +1,12 @@
+## 8.0.2
+
+* Pick up native **torus-utils one-key-flow** floors (thin wrapper only — no Dart API change).
+  - Android floor: `web3auth-android-sdk` **11.0.3+** ([release](https://github.com/Web3Auth/web3auth-android-sdk/releases/tag/11.0.3) /
+    [PR #125](https://github.com/Web3Auth/web3auth-android-sdk/pull/125)) — torus-utils-java bump.
+  - iOS floor: Swift **13.0.2+** ([release](https://github.com/Web3Auth/web3auth-swift-sdk/releases/tag/13.0.2) /
+    [PR #100](https://github.com/Web3Auth/web3auth-swift-sdk/pull/100)) — transitive
+    `torus-utils-swift` **12.0.0** (fetch-node-details-swift remains **9.0.1**).
+
 ## 8.0.1
 
 * Pick up native **custom JWT / SFA MFA** alignment (thin wrapper only — no Dart MFA routing).
