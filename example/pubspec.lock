@@ -382,7 +382,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "8.0.2"
+    version: "8.1.0"
   web3dart:
     dependency: "direct main"
     description:

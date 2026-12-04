@@ -217,8 +217,6 @@ class ExtraLoginOptions {
 
   final String? id_token;
 
-  final EmailFlowType? flow_type;
-
   /// [login_hint] is used to send the user's email address during [AuthConnection.email_passwordless].
   final String? login_hint;
 
@@ -255,7 +253,6 @@ class ExtraLoginOptions {
     this.userIdField,
     this.isUserIdCaseSensitive,
     this.access_token,
-    this.flow_type = EmailFlowType.code,
     this.display,
     this.prompt,
     this.max_age,
@@ -281,7 +278,8 @@ class ExtraLoginOptions {
         "userIdField": userIdField,
         "isUserIdCaseSensitive": isUserIdCaseSensitive,
         "access_token": access_token,
-        "flow_type": flow_type?.name,
+        // Auth v12.1+: email magic-link (`link`) is unsupported — always send code/OTP.
+        "flow_type": "code",
         "display": display?.name,
         "prompt": prompt?.name,
         "max_age": max_age,
@@ -632,7 +630,7 @@ class WalletServicesConfig {
 }
 
 /// Flutter package version — used as analytics `sdk_version` when unset.
-const String packageVersion = '8.0.2';
+const String packageVersion = '8.1.0';
 
 /// Native default session lifetime (30 days) when project config does not override.
 const int defaultSessionTime = 30 * 86400;
@@ -646,13 +644,13 @@ class UnKnownException implements Exception {
 }
 
 /// Auth service URL major (prod/staging). Keep in sync with native Android/iOS SDKs.
-const String authServiceVersion = 'v11';
+const String authServiceVersion = 'v12';
 
-/// Wallet Services URL major — Auth v11 uses citadel sessionId + accessToken (v6).
-const String walletServicesVersion = 'v6';
+/// Wallet Services URL major — Auth v12 uses citadel sessionId + accessToken (v7).
+const String walletServicesVersion = 'v7';
 
 /// Auth dashboard URL major.
-const String authDashboardVersion = 'v11';
+const String authDashboardVersion = 'v12';
 
 String getSdkUrl(BuildEnv? buildEnv) {
   switch (buildEnv) {
