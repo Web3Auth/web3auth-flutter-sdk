@@ -113,8 +113,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Web3Auth/web3auth-swift-sdk.git",
       "state" : {
-        "revision" : "f7db10fde92a4386760b95f20f54dbd8542faca7",
-        "version" : "13.1.0"
+        "revision" : "3e4049ea167cf40b331e2165362f7f363de9edcc",
+        "version" : "13.1.1"
       }
     }
   ],

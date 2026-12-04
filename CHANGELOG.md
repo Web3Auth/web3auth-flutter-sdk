@@ -1,15 +1,15 @@
 ## 8.1.0
 
 * Align with native **Auth/Dashboard `/v12`** and **Wallet Services `/v7`** (thin wrapper + Dart URL helpers).
-  - Android floor: `web3auth-android-sdk` **11.1.0+** ([release](https://github.com/Web3Auth/web3auth-android-sdk/releases/tag/11.1.0) /
-    [PR #126](https://github.com/Web3Auth/web3auth-android-sdk/pull/126)).
-  - iOS floor: Swift **13.1.0+** ([release](https://github.com/Web3Auth/web3auth-swift-sdk/releases/tag/13.1.0) /
-    [PR #101](https://github.com/Web3Auth/web3auth-swift-sdk/pull/101)).
+  - Android floor: `web3auth-android-sdk` **11.1.1+** ([release](https://github.com/Web3Auth/web3auth-android-sdk/releases/tag/11.1.1) /
+    [PR #127](https://github.com/Web3Auth/web3auth-android-sdk/pull/127); host bump in [PR #126](https://github.com/Web3Auth/web3auth-android-sdk/pull/126)).
+  - iOS floor: Swift **13.1.1+** ([release](https://github.com/Web3Auth/web3auth-swift-sdk/releases/tag/13.1.1) /
+    [PR #102](https://github.com/Web3Auth/web3auth-swift-sdk/pull/102); host bump in [PR #101](https://github.com/Web3Auth/web3auth-swift-sdk/pull/101)).
   - Dart `authServiceVersion` / `authDashboardVersion` → **`v12`**; `walletServicesVersion` → **`v7`**
     (TESTING hosts remain unversioned).
-  - Email passwordless: remove `ExtraLoginOptions.flow_type` / `EmailFlowType` (Auth **v12.1+** —
-    [Auth #423](https://github.com/Web3Auth/Auth/pull/423)). Magic-link (`flow_type: link`) is
-    **no longer supported**; Auth-service selects the code/OTP flow. Do not pass `flow_type`.
+  - Email passwordless: remove `EmailFlowType` / caller `flow_type`; hardcode
+    `flow_type: "code"` (Auth **v12.1+** — [Auth #423](https://github.com/Web3Auth/Auth/pull/423);
+    natives **11.1.1** / **13.1.1**). Magic-link (`link`) is **no longer supported**.
 
 ## 8.0.2
 

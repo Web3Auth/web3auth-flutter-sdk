@@ -278,6 +278,8 @@ class ExtraLoginOptions {
         "userIdField": userIdField,
         "isUserIdCaseSensitive": isUserIdCaseSensitive,
         "access_token": access_token,
+        // Auth v12.1+: email magic-link (`link`) is unsupported — always send code/OTP.
+        "flow_type": "code",
         "display": display?.name,
         "prompt": prompt?.name,
         "max_age": max_age,
